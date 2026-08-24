@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>یه دعوت کوچولو 💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F3F7E8;
+    --paper:#FFFFFF;
+    --forest:#7CFF00;
+    --forest-dark:#3F6B16;
+    --sage:#B8E986;
+    --mint:#EAF7D9;
+    --gold:#DFFF70;
+    --gold-light:#ECFFA0;
+    --gold-soft:#F5FFD0;
+    --ink:#23301A;
+    --ink-soft:#5F6B4E;
+    --ink-soft2:#6B7658;
+    --danger-soft:#EFF5DE;
+    --radius-lg:30px;
+    --radius-md:18px;
+    --radius-sm:12px;
+    --shadow:0 24px 60px -22px rgba(63,107,22,0.4);
+  }
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Vazirmatn', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 14px;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* بلوب‌های محو رنگی پس‌زمینه، شبیه فضای نرم و دلچسب دموی موبایل */
+  .blob{
+    position:fixed; border-radius:50%; filter:blur(70px); z-index:0; opacity:0.55;
+    animation:blobMove 16s ease-in-out infinite;
+  }
+  .blob.b1{width:340px; height:340px; background:var(--sage); top:-90px; right:-90px;}
+  .blob.b2{width:300px; height:300px; background:var(--gold-light); bottom:-100px; left:-80px; animation-delay:3s;}
+  .blob.b3{width:220px; height:220px; background:var(--mint); top:40%; left:-60px; animation-delay:6s;}
+  @keyframes blobMove{
+    0%,100%{transform:translate(0,0) scale(1);}
+    50%{transform:translate(18px,-24px) scale(1.08);}
+  }
+
+  .floaters{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+  .floaters span{position:absolute; font-size:20px; opacity:0.4; animation:drift 13s ease-in-out infinite;}
+  @keyframes drift{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-28px) rotate(14deg);}
+  }
+
+  .app{position:relative; z-index:1; width:100%; max-width:410px;}
+
+  .progress{display:flex; gap:7px; margin-bottom:16px; padding:0 4px;}
+  .progress .dot{height:6px; flex:1; border-radius:99px; background:var(--sage); opacity:0.4; transition:all .4s ease;}
+  .progress .dot.active{opacity:1; background:var(--forest); flex:1.6;}
+  .progress .dot.done{opacity:1; background:var(--gold);}
+
+  .card{
+    background:rgba(255,255,255,0.88);
+    backdrop-filter:blur(14px);
+    border-radius:var(--radius-lg);
+    padding:36px 26px 28px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(255,255,255,0.7);
+    position:relative;
+    min-height:440px;
+    display:flex;
+    flex-direction:column;
+  }
+  .card::before{
+    content:"";
+    position:absolute; top:0; left:22px; right:22px; height:5px;
+    background:linear-gradient(90deg, var(--forest), var(--gold));
+    border-radius:0 0 8px 8px;
+  }
+
+  .step{display:none; flex-direction:column; flex:1; animation:rise .5s cubic-bezier(.22,1,.36,1);}
+  .step.visible{display:flex;}
+  @keyframes rise{ from{opacity:0; transform:translateY(18px) scale(.98);} to{opacity:1; transform:translateY(0) scale(1);} }
+
+  .emoji-badge{
+    width:76px; height:76px; border-radius:24px;
+    background:radial-gradient(circle at 30% 25%, var(--mint), var(--sage) 120%);
+    display:flex; align-items:center; justify-content:center;
+    font-size:38px; margin-bottom:18px;
+    box-shadow:0 10px 24px -12px rgba(62,107,79,0.5);
+    animation:pop .5s cubic-bezier(.22,1.4,.4,1);
+  }
+  @keyframes pop{ from{transform:scale(.5); opacity:0;} to{transform:scale(1); opacity:1;} }
+
+  h1{
+    font-family:'Lalezar', sans-serif;
+    font-weight:400;
+    font-size:29px;
+    line-height:1.5;
+    margin:0 0 8px;
+    color:var(--forest-dark);
+  }
+  p.subtitle{margin:0 0 24px; color:var(--ink-soft2); font-size:14.5px; line-height:1.9;}
+
+  /* ---------- مرحله ۱ ---------- */
+  .yes-btn{
+    border:none; cursor:pointer; position:relative; overflow:visible;
+    background:linear-gradient(135deg, var(--forest) 0%, var(--forest-dark) 100%);
+    color:#fff; font-family:'Vazirmatn'; font-weight:700; font-size:17px;
+    padding:17px 20px; border-radius:99px;
+    box-shadow:0 14px 30px -10px rgba(38,69,52,0.6);
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    transition:transform .15s ease; width:100%;
+  }
+  .yes-btn:active{transform:scale(0.96);}
+
+  .no-stage{position:relative; height:150px; margin-top:14px; border-radius:var(--radius-md); background:var(--danger-soft); overflow:hidden;}
+  .no-stage small{position:absolute; bottom:10px; left:0; right:0; text-align:center; color:var(--ink-soft2); font-size:12px; opacity:0.8;}
+  .no-btn{
+    position:absolute; top:44px; left:calc(50% - 34px);
+    border:2px solid var(--gold); background:var(--gold-light); color:var(--forest-dark);
+    font-family:'Vazirmatn'; font-weight:600; font-size:14px; padding:10px 22px; border-radius:99px;
+    cursor:pointer; transition:top .28s cubic-bezier(.2,1.4,.5,1), left .28s cubic-bezier(.2,1.4,.5,1);
+    user-select:none;
+  }
+
+  .burst{position:fixed; pointer-events:none; z-index:50; font-size:20px;}
+
+  /* ---------- مرحله ۲ ---------- */
+  .field-label{font-size:13px; font-weight:700; color:var(--forest-dark); margin:18px 0 8px;}
+  .cal-wrap{background:var(--mint); border-radius:var(--radius-md); padding:16px;}
+  .cal-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;}
+  .cal-head .m-name{font-weight:700; color:var(--forest-dark); font-size:15px;}
+  .cal-head button{border:none; background:var(--paper); width:30px; height:30px; border-radius:10px; cursor:pointer; font-size:15px; color:var(--forest-dark); display:flex; align-items:center; justify-content:center;}
+  .cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:4px; text-align:center;}
+  .cal-grid .wd{font-size:11px; color:var(--ink-soft2); font-weight:700; padding-bottom:6px;}
+  .cal-grid .day{aspect-ratio:1; display:flex; align-items:center; justify-content:center; border-radius:10px; font-size:13.5px; cursor:pointer; color:var(--ink); background:transparent;}
+  .cal-grid .day.disabled{color:#C9C6B4; cursor:not-allowed; text-decoration:line-through;}
+  .cal-grid .day.wed{background:#F3EAD9; color:#B79A5A;}
+  .cal-grid .day.empty{visibility:hidden;}
+  .cal-grid .day.selected{background:var(--forest); color:#fff; font-weight:700;}
+  .cal-grid .day:not(.disabled):not(.empty):not(.selected):hover{background:var(--sage); color:#fff;}
+  .cal-note{margin-top:10px; font-size:12px; color:var(--forest-dark); text-align:center; font-weight:600;}
+
+  .time-pills{display:flex; flex-wrap:wrap; gap:8px;}
+  .pill{border:1.5px solid var(--sage); background:var(--paper); color:var(--forest-dark); padding:9px 16px; border-radius:99px; font-size:13.5px; cursor:pointer; font-family:'Vazirmatn'; font-weight:500;}
+  .pill.selected{background:var(--forest); border-color:var(--forest); color:#fff;}
+  input[type="time"]{margin-top:10px; width:100%; padding:11px 14px; border-radius:12px; border:1.5px solid var(--sage); font-family:'Vazirmatn'; font-size:14px; background:var(--paper);}
+
+  /* ---------- مراحل انتخاب (مکان / غذا) ---------- */
+  .choice-grid{display:grid; grid-template-columns:1fr 1fr; gap:11px; margin-bottom:4px;}
+  .opt{border:1.5px solid #EAE4CF; background:var(--paper); border-radius:18px; padding:20px 8px; text-align:center; cursor:pointer; transition:transform .12s ease, border-color .15s ease, background .15s ease;}
+  .opt .ic{font-size:26px; display:block; margin-bottom:8px;}
+  .opt .lb{font-size:13.5px; font-weight:600; color:var(--ink);}
+  .opt.selected{border-color:var(--forest); background:var(--mint);}
+  .opt.selected .lb{color:var(--forest-dark);}
+  .opt.decoy:active{transform:none;}
+  .opt.shake{animation:shake .45s ease;}
+  @keyframes shake{
+    10%,90%{transform:translateX(-2px);}
+    20%,80%{transform:translateX(4px);}
+    30%,50%,70%{transform:translateX(-7px);}
+    40%,60%{transform:translateX(7px);}
+  }
+  .teaser{
+    margin-top:12px; padding:10px 14px; background:var(--gold-soft); border-radius:12px;
+    font-size:12.5px; color:var(--forest-dark); text-align:center; min-height:18px;
+    opacity:0; transition:opacity .25s ease;
+  }
+  .teaser.show{opacity:1;}
+
+  /* ---------- ناوبری ---------- */
+  .nav-row{margin-top:auto; padding-top:22px; display:flex; gap:10px;}
+  .btn-primary{flex:1; border:none; cursor:pointer; background:var(--forest); color:#fff; font-family:'Vazirmatn'; font-weight:700; font-size:15px; padding:14px; border-radius:16px; transition:opacity .2s ease, transform .15s ease;}
+  .btn-primary:disabled{opacity:0.4; cursor:not-allowed;}
+  .btn-primary:not(:disabled):active{transform:scale(0.98);}
+  .btn-ghost{border:1.5px solid #EAE4CF; background:transparent; color:var(--ink-soft2); font-family:'Vazirmatn'; font-weight:600; font-size:14px; padding:14px 16px; border-radius:16px; cursor:pointer;}
+
+  /* ---------- مرحله آخر ---------- */
+  .thanks{
+    background:linear-gradient(135deg, var(--gold-light) 0%, var(--mint) 100%);
+    border:2px dashed var(--forest);
+    border-radius:22px; padding:20px 18px; margin-bottom:16px;
+    text-align:center;
+    box-shadow:0 14px 32px -16px rgba(185,44,104,0.4);
+    animation:pop .5s cubic-bezier(.22,1.4,.4,1);
+  }
+  .thanks-title{
+    font-family:'Lalezar', sans-serif; font-weight:400; font-size:23px;
+    color:var(--forest-dark); margin-bottom:8px;
+  }
+  .thanks-body{font-size:14.5px; font-weight:700; color:var(--ink); line-height:1.9;}
+  .summary{background:var(--paper); border:1.5px solid #EFE9D6; border-radius:var(--radius-md); padding:18px;}
+  .summary .row{display:flex; align-items:center; gap:10px; font-size:14px; padding:9px 0; border-bottom:1px dashed #E4DEC9;}
+  .summary .row:last-child{border-bottom:none;}
+  .summary .row .ic{font-size:17px;}
+  .summary .row b{color:var(--forest-dark);}
+
+  .send-status{margin-top:16px; text-align:center; font-size:13.5px; min-height:20px; color:var(--ink-soft2);}
+  .send-status.ok{color:var(--forest-dark); font-weight:700;}
+  .send-status.err{color:#A85B3E;}
+
+  .btn-send{
+    margin-top:14px; width:100%; border:none; cursor:pointer; border-radius:16px; padding:15px;
+    background:linear-gradient(135deg, var(--forest), var(--forest-dark)); color:#fff;
+    font-family:'Vazirmatn'; font-weight:700; font-size:15px;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    transition:opacity .2s ease, transform .15s ease;
+  }
+  .btn-send:disabled{opacity:0.55; cursor:default;}
+  .btn-send:not(:disabled):active{transform:scale(0.98);}
+
+  .copy-link{margin-top:10px; background:none; border:none; text-decoration:underline; color:var(--ink-soft2); font-family:'Vazirmatn'; font-size:12.5px; cursor:pointer; width:100%;}
+
+  .bloom{font-size:46px; text-align:center; margin:2px 0 10px;}
+
+  .spinner{
+    width:16px; height:16px; border-radius:50%; border:2.5px solid rgba(255,255,255,0.4); border-top-color:#fff;
+    animation:spin .7s linear infinite; display:inline-block;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  @media (prefers-reduced-motion: reduce){ .floaters span, .blob{animation:none;} }
+</style>
+</head>
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+<div class="floaters" id="floaters"></div>
+
+<div class="app">
+
+  <div class="progress" id="progress">
+    <div class="dot" data-i="1"></div>
+    <div class="dot" data-i="2"></div>
+    <div class="dot" data-i="3"></div>
+    <div class="dot" data-i="4"></div>
+    <div class="dot" data-i="5"></div>
+  </div>
+
+  <div class="card">
+
+    <!-- ===== مرحله ۱: سوال ===== -->
+    <div class="step visible" id="step1">
+      <div class="emoji-badge">🥺</div>
+      <h1 id="q-title">با من میای بیرون؟</h1>
+      <p class="subtitle">فقط یه سوال ساده‌ست... جواب درستش هم فقط یکیه 😌</p>
+
+      <button class="yes-btn" id="yesBtn">آره، با کمال میل میام 💕</button>
+
+      <div class="no-stage" id="noStage">
+        <button class="no-btn" id="noBtn">نه</button>
+        <small>یه راهنمایی: دکمه بالایی رو بزن 😉</small>
+      </div>
+    </div>
+
+    <!-- ===== مرحله ۲: تاریخ و ساعت ===== -->
+    <div class="step" id="step2">
+      <div class="emoji-badge">🗓️</div>
+      <h1>کِی وقت داری؟</h1>
+      <p class="subtitle">یه روز و ساعت خوب برام انتخاب کن</p>
+
+      <div class="field-label">تاریخ</div>
+      <div class="cal-wrap">
+        <div class="cal-head">
+          <button id="prevMonth">‹</button>
+          <span class="m-name" id="monthLabel"></span>
+          <button id="nextMonth">›</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-note">🙈 چهارشنبه‌ها رو نادیده بگیر، چون من چهارشنبه‌ها نیستم</div>
+      </div>
+
+      <div class="field-label">ساعت</div>
+      <div class="time-pills" id="timePills"></div>
+      <input type="time" id="customTime" style="display:none;">
+
+      <div class="nav-row">
+        <button class="btn-ghost" id="back2">برگشت</button>
+        <button class="btn-primary" id="next2" disabled>بعدی</button>
+      </div>
+    </div>
+
+    <!-- ===== مرحله ۳: مکان ===== -->
+    <div class="step" id="step3">
+      <div class="emoji-badge">📍</div>
+      <h1>کجا بریم؟</h1>
+      <p class="subtitle">یه جای دلچسب برای دیدن هم انتخاب کن</p>
+
+      <div class="choice-grid" id="venueGrid"></div>
+      <div class="teaser" id="venueTeaser"></div>
+
+      <div class="nav-row">
+        <button class="btn-ghost" id="back3">برگشت</button>
+        <button class="btn-primary" id="next3" disabled>بعدی</button>
+      </div>
+    </div>
+
+    <!-- ===== مرحله ۴: غذا ===== -->
+    <div class="step" id="step4">
+      <div class="emoji-badge">🍽️</div>
+      <h1>چی بخوریم؟</h1>
+      <p class="subtitle">یه غذای دلچسب برامون انتخاب کن</p>
+
+      <div class="choice-grid" id="foodGrid"></div>
+
+      <div class="nav-row">
+        <button class="btn-ghost" id="back4">برگشت</button>
+        <button class="btn-primary" id="next4" disabled>بزن بریم!</button>
+      </div>
+    </div>
+
+    <!-- ===== مرحله ۵: خلاصه و تشکر ===== -->
+    <div class="step" id="step5">
+      <div class="bloom">🎉💗</div>
+      <h1 style="text-align:center;">قرار شد!</h1>
+      <div class="thanks">
+        <div class="thanks-title">وای ایول، خیلی خوشحالم! 🥳</div>
+        <div class="thanks-body">مرسی که وقت گذاشتی و جواب دادی... این چند دقیقه‌ای که باهام بودی محشر بود، حسابی منتظر اون روزم 💗</div>
+      </div>
+
+      <div class="summary" id="summaryBox"></div>
+
+      <button class="btn-send" id="sendBtn"><span id="sendBtnLabel">ثبت و اطلاع‌ دادن</span></button>
+      <div class="send-status" id="sendStatus"></div>
+      <button class="copy-link" id="copyBtn">کپی کردن متن خلاصه 📋</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   تنظیمات قابل شخصی‌سازی
+   ============================================================ */
+const CONFIG = {
+  recipientName: "athlete",
+  questionText: "با من میای بیرون؟",
+  disabledWeekday: 4, // 4 = چهارشنبه (شنبه=0 ... جمعه=6)
+  timeSlots: ["18:00","19:00","19:30","20:00","20:30","21:00"]
+};
+
+if(CONFIG.recipientName){
+  document.getElementById('q-title').textContent = CONFIG.recipientName + "، " + CONFIG.questionText;
+} else {
+  document.getElementById('q-title').textContent = CONFIG.questionText;
+}
+
+/* ---------- پس‌زمینه‌ی شناور ---------- */
+const floatEmojis = ["💕","✨","💗","🌸","⭐️"];
+const floaters = document.getElementById('floaters');
+for(let i=0;i<10;i++){
+  const s = document.createElement('span');
+  s.textContent = floatEmojis[i % floatEmojis.length];
+  s.style.left = Math.random()*94 + '%';
+  s.style.top = Math.random()*94 + '%';
+  s.style.animationDelay = (Math.random()*6)+'s';
+  s.style.fontSize = (16+Math.random()*14)+'px';
+  floaters.appendChild(s);
+}
+
+function burstConfetti(){
+  const emojis = ["💕","✨","💗","🌸","💖"];
+  for(let i=0;i<14;i++){
+    const el = document.createElement('span');
+    el.className = 'burst';
+    el.textContent = emojis[i % emojis.length];
+    const startX = window.innerWidth/2 + (Math.random()-0.5)*60;
+    const startY = window.innerHeight/2;
+    el.style.left = startX+'px';
+    el.style.top = startY+'px';
+    document.body.appendChild(el);
+    const angle = Math.random()*Math.PI*2;
+    const dist = 90 + Math.random()*140;
+    const dx = Math.cos(angle)*dist;
+    const dy = Math.sin(angle)*dist - 60;
+    el.animate([
+      {transform:'translate(0,0) rotate(0deg)', opacity:1},
+      {transform:`translate(${dx}px,${dy}px) rotate(${(Math.random()*360)|0}deg)`, opacity:0}
+    ],{duration:900+Math.random()*400, easing:'cubic-bezier(.2,.7,.3,1)'});
+    setTimeout(()=> el.remove(), 1400);
+  }
+}
+
+/* ============================================================
+   ناوبری بین مراحل
+   ============================================================ */
+let currentStep = 1;
+const steps = {1:document.getElementById('step1'),2:document.getElementById('step2'),3:document.getElementById('step3'),4:document.getElementById('step4'),5:document.getElementById('step5')};
+const dots = document.querySelectorAll('.progress .dot');
+
+function goToStep(n){
+  steps[currentStep].classList.remove('visible');
+  currentStep = n;
+  steps[currentStep].classList.add('visible');
+  dots.forEach(d=>{
+    const i = +d.dataset.i;
+    d.classList.toggle('active', i===n);
+    d.classList.toggle('done', i<n);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===5){ buildSummary(); autoSend(); }
+}
+
+/* ============================================================
+   مرحله ۱: دکمه‌ی «بله» و دکمه‌ی فراری «نه»
+   ============================================================ */
+document.getElementById('yesBtn').addEventListener('click', ()=>{ burstConfetti(); goToStep(2); });
+
+const noBtn = document.getElementById('noBtn');
+const noStage = document.getElementById('noStage');
+function dodge(){
+  const stageW = noStage.clientWidth, stageH = noStage.clientHeight;
+  const btnW = noBtn.offsetWidth || 90, btnH = noBtn.offsetHeight || 40;
+  const maxLeft = Math.max(stageW - btnW - 8, 8);
+  const maxTop = Math.max(stageH - btnH - 30, 8);
+  noBtn.style.left = (Math.random()*maxLeft) + 'px';
+  noBtn.style.top = (Math.random()*maxTop) + 'px';
+}
+noBtn.addEventListener('pointerenter', dodge);
+noBtn.addEventListener('touchstart', (e)=>{ e.preventDefault(); dodge(); }, {passive:false});
+noBtn.addEventListener('click', (e)=>{ e.preventDefault(); dodge(); });
+
+/* ============================================================
+   تقویم شمسی (جلالی) — بدون کتابخانه
+   ============================================================ */
+function div_(a,b){ return ~~(a/b); }
+function mod_(a,b){ return a - ~~(a/b) * b; }
+const jalBreaks = [-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
+function jalCal(jy){
+  const bl = jalBreaks.length;
+  let gy = jy + 621, leapJ = -14, jp = jalBreaks[0], jm, jump=0, n, i;
+  for(i=1;i<bl;i++){
+    jm = jalBreaks[i]; jump = jm - jp;
+    if(jy < jm) break;
+    leapJ += div_(jump,33)*8 + div_(mod_(jump,33),4);
+    jp = jm;
+  }
+  n = jy - jp;
+  leapJ += div_(n,33)*8 + div_(mod_(n,33)+3,4);
+  if(mod_(jump,33)===4 && jump-n===4) leapJ += 1;
+  const leapG = div_(gy,4) - div_((div_(gy,100)+1)*3,4) - 150;
+  const march = 20 + leapJ - leapG;
+  if(jump - n < 6) n = n - jump + div_(jump+4,33)*33;
+  let leap = mod_(mod_(n+1,33)-1,4);
+  if(leap===-1) leap = 4;
+  return {leap:leap, gy:gy, march:march};
+}
+function g2d(gy,gm,gd){
+  let d = div_((gy+div_(gm-8,6)+100100)*1461,4) + div_(153*mod_(gm+9,12)+2,5) + gd - 34840408;
+  d = d - div_(div_(gy+100100+div_(gm-8,6),100)*3,4) + 752;
+  return d;
+}
+function d2g(jdn){
+  let j = 4*jdn + 139361631;
+  j = j + div_(div_(4*jdn+183187720,146097)*3,4)*4 - 3908;
+  const i = div_(mod_(j,1461),4)*5 + 308;
+  const gd = div_(mod_(i,153),5) + 1;
+  const gm = mod_(div_(i,153),12) + 1;
+  const gy = div_(j,1461) - 100100 + div_(8-gm,6);
+  return {gy:gy,gm:gm,gd:gd};
+}
+function j2d(jy,jm,jd){
+  const r = jalCal(jy);
+  return g2d(r.gy,3,r.march) + (jm-1)*31 - div_(jm,7)*(jm-7) + jd - 1;
+}
+function d2j(jdn){
+  let gy = d2g(jdn).gy, jy = gy - 621;
+  const r = jalCal(jy);
+  const jdn1f = g2d(gy,3,r.march);
+  let k = jdn - jdn1f, jm, jd;
+  if(k>=0){
+    if(k<=185){ jm = 1+div_(k,31); jd = mod_(k,31)+1; return {jy:jy,jm:jm,jd:jd}; }
+    k -= 186;
+  } else {
+    jy -= 1; k += 179;
+    if(r.leap===0) k += 1;
+  }
+  jm = 7+div_(k,30); jd = mod_(k,30)+1;
+  return {jy:jy,jm:jm,jd:jd};
+}
+function toJalaali(gy,gm,gd){ return d2j(g2d(gy,gm,gd)); }
+function toGregorian(jy,jm,jd){ return d2g(j2d(jy,jm,jd)); }
+function isLeapJalaali(jy){ return jalCal(jy).leap === 0; }
+function jalaaliMonthLength(jy,jm){
+  if(jm<=6) return 31;
+  if(jm<=11) return 30;
+  return isLeapJalaali(jy) ? 30 : 29;
+}
+
+const monthNames = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+const weekLabels = ["ش","ی","د","س","چ","پ","ج"];
+const faWeekdayFull = {0:"یک‌شنبه",1:"دوشنبه",2:"سه‌شنبه",3:"چهارشنبه",4:"پنج‌شنبه",5:"جمعه",6:"شنبه"};
+function weekdayNameFa(date){ return faWeekdayFull[date.getDay()]; }
+
+const today = new Date();
+let todayJ = toJalaali(today.getFullYear(), today.getMonth()+1, today.getDate());
+let viewYear = todayJ.jy, viewMonth = todayJ.jm;
+let selectedGregDate = null;
+let selectedJalaliStr = "";
+
+const calGrid = document.getElementById('calGrid');
+const monthLabel = document.getElementById('monthLabel');
+
+function renderCalendar(){
+  monthLabel.textContent = monthNames[viewMonth-1] + " " + viewYear;
+  calGrid.innerHTML = "";
+  weekLabels.forEach(w=>{
+    const el = document.createElement('div');
+    el.className = 'wd'; el.textContent = w;
+    calGrid.appendChild(el);
+  });
+
+  const g1 = toGregorian(viewYear, viewMonth, 1);
+  const d1 = new Date(g1.gy, g1.gm-1, g1.gd);
+  const startIdx = (d1.getDay()+1) % 7;
+  for(let i=0;i<startIdx;i++){
+    const el = document.createElement('div');
+    el.className = 'day empty';
+    calGrid.appendChild(el);
+  }
+
+  const len = jalaaliMonthLength(viewYear, viewMonth);
+  for(let d=1; d<=len; d++){
+    const el = document.createElement('div');
+    el.className = 'day';
+    el.textContent = d;
+    const g = toGregorian(viewYear, viewMonth, d);
+    const thisDate = new Date(g.gy, g.gm-1, g.gd);
+    const weekdayIdx = (thisDate.getDay()+1) % 7;
+    const isPast = thisDate < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+    if(weekdayIdx === CONFIG.disabledWeekday){
+      el.classList.add('wed','disabled');
+    } else if(isPast){
+      el.classList.add('disabled');
+    } else {
+      el.addEventListener('click', ()=>{
+        document.querySelectorAll('.cal-grid .day.selected').forEach(x=>x.classList.remove('selected'));
+        el.classList.add('selected');
+        selectedGregDate = thisDate;
+        selectedJalaliStr = weekdayNameFa(thisDate) + "، " + d + " " + monthNames[viewMonth-1] + " " + viewYear;
+        checkStep2();
+      });
+    }
+    calGrid.appendChild(el);
+  }
+}
+document.getElementById('prevMonth').addEventListener('click', ()=>{ viewMonth--; if(viewMonth<1){viewMonth=12; viewYear--;} renderCalendar(); });
+document.getElementById('nextMonth').addEventListener('click', ()=>{ viewMonth++; if(viewMonth>12){viewMonth=1; viewYear++;} renderCalendar(); });
+renderCalendar();
+
+let selectedTime = "";
+const timePills = document.getElementById('timePills');
+const customTimeInput = document.getElementById('customTime');
+CONFIG.timeSlots.forEach(t=>{
+  const b = document.createElement('button');
+  b.className = 'pill'; b.textContent = t; b.type='button';
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('.pill.selected').forEach(x=>x.classList.remove('selected'));
+    b.classList.add('selected');
+    customTimeInput.style.display = 'none';
+    selectedTime = t;
+    checkStep2();
+  });
+  timePills.appendChild(b);
+});
+const otherPill = document.createElement('button');
+otherPill.className='pill'; otherPill.type='button'; otherPill.textContent='ساعت دیگه...';
+otherPill.addEventListener('click', ()=>{
+  document.querySelectorAll('.pill.selected').forEach(x=>x.classList.remove('selected'));
+  otherPill.classList.add('selected');
+  customTimeInput.style.display = 'block';
+  selectedTime = customTimeInput.value || "";
+  checkStep2();
+});
+timePills.appendChild(otherPill);
+customTimeInput.addEventListener('input', ()=>{ selectedTime = customTimeInput.value; checkStep2(); });
+
+function checkStep2(){ document.getElementById('next2').disabled = !(selectedGregDate && selectedTime); }
+document.getElementById('back2').addEventListener('click', ()=> goToStep(1));
+document.getElementById('next2').addEventListener('click', ()=> goToStep(3));
+
+/* ============================================================
+   مرحله ۳: مکان — فقط «همه‌ی موارد» واقعاً کار می‌کنه
+   ============================================================ */
+const venueOptions = [
+  {id:'cafe', ic:'☕', lb:'کافه', works:false},
+  {id:'dinner', ic:'🍽️', lb:'شام', works:false},
+  {id:'dordor', ic:'🚗', lb:'دور دور', works:false},
+  {id:'any', ic:'✨', lb:'همه‌ی موارد', works:true}
+];
+let selectedVenue = null;
+const venueGrid = document.getElementById('venueGrid');
+const venueTeaser = document.getElementById('venueTeaser');
+const teaserLines = [
+  "😄 قربونت، ولی فقط «همه‌ی موارد» جواب می‌ده",
+  "🙈 این یکی فقط برای نمایشه...",
+  "😌 بزن رو «همه‌ی موارد»، خیالت راحت‌تره"
+];
+let teaserI = 0;
+
+venueOptions.forEach(opt=>{
+  const el = document.createElement('div');
+  el.className = 'opt' + (opt.works ? '' : ' decoy');
+  el.innerHTML = `<span class="ic">${opt.ic}</span><span class="lb">${opt.lb}</span>`;
+  el.addEventListener('click', ()=>{
+    if(!opt.works){
+      el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+      venueTeaser.textContent = teaserLines[teaserI % teaserLines.length];
+      teaserI++;
+      venueTeaser.classList.add('show');
+      return;
+    }
+    venueGrid.querySelectorAll('.opt.selected').forEach(x=>x.classList.remove('selected'));
+    el.classList.add('selected');
+    venueTeaser.classList.remove('show');
+    selectedVenue = opt;
+    document.getElementById('next3').disabled = false;
+  });
+  venueGrid.appendChild(el);
+});
+document.getElementById('back3').addEventListener('click', ()=> goToStep(2));
+document.getElementById('next3').addEventListener('click', ()=> goToStep(4));
+
+/* ============================================================
+   مرحله ۴: غذا — انتخاب واقعی بین چهار گزینه
+   ============================================================ */
+const foodOptions = [
+  {id:'kabab', ic:'🍢', lb:'کباب'},
+  {id:'fastfood', ic:'🍔', lb:'فست‌فود'},
+  {id:'khoresht', ic:'🍲', lb:'خورشتی'},
+  {id:'vegan', ic:'🥗', lb:'وگان'}
+];
+let selectedFood = null;
+const foodGrid = document.getElementById('foodGrid');
+foodOptions.forEach(opt=>{
+  const el = document.createElement('div');
+  el.className = 'opt';
+  el.innerHTML = `<span class="ic">${opt.ic}</span><span class="lb">${opt.lb}</span>`;
+  el.addEventListener('click', ()=>{
+    foodGrid.querySelectorAll('.opt.selected').forEach(x=>x.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedFood = opt;
+    document.getElementById('next4').disabled = false;
+  });
+  foodGrid.appendChild(el);
+});
+document.getElementById('back4').addEventListener('click', ()=> goToStep(3));
+document.getElementById('next4').addEventListener('click', ()=>{ goToStep(5); });
+
+/* ============================================================
+   مرحله ۵: خلاصه، تشکر، ارسال به سرور
+   ============================================================ */
+function buildSummary(){
+  const box = document.getElementById('summaryBox');
+  box.innerHTML = `
+    <div class="row"><span class="ic">🗓️</span><span>روز: <b>${selectedJalaliStr}</b></span></div>
+    <div class="row"><span class="ic">⏰</span><span>ساعت: <b>${selectedTime}</b></span></div>
+    <div class="row"><span class="ic">${selectedVenue.ic}</span><span>مکان: <b>${selectedVenue.lb}، هر جا تو بخوای</b></span></div>
+    <div class="row"><span class="ic">${selectedFood.ic}</span><span>غذا: <b>${selectedFood.lb}</b></span></div>
+  `;
+}
+function summaryText(){
+  return `قبوله، میایم بیرون 💕\nروز: ${selectedJalaliStr}\nساعت: ${selectedTime}\nمکان: ${selectedVenue.lb}\nغذا: ${selectedFood.lb}`;
+}
+
+const sendBtn = document.getElementById('sendBtn');
+const sendBtnLabel = document.getElementById('sendBtnLabel');
+const sendStatus = document.getElementById('sendStatus');
+let alreadySent = false;
+
+async function autoSend(){
+  if(alreadySent) return;
+  await doSend();
+}
+async function doSend(){
+  sendBtn.disabled = true;
+  sendBtnLabel.innerHTML = '<span class="spinner"></span> در حال ارسال...';
+  sendStatus.textContent = '';
+  sendStatus.className = 'send-status';
+  try{
+    const res = await fetch('/api/send', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({text: summaryText()})
+    });
+    const data = await res.json();
+    if(data && data.ok){
+      alreadySent = true;
+      burstConfetti();
+      sendBtnLabel.textContent = 'فرستاده شد ✅';
+      sendStatus.textContent = 'با خیال راحت منتظرت هستم 💗';
+      sendStatus.classList.add('ok');
+    } else {
+      throw new Error(data && data.error ? data.error : 'خطا');
+    }
+  } catch(err){
+    sendBtn.disabled = false;
+    sendBtnLabel.textContent = 'دوباره امتحان کن';
+    sendStatus.textContent = 'وصل نشد؛ می‌تونی متن رو کپی کنی و خودت برام بفرستی 👇';
+    sendStatus.classList.add('err');
+  }
+}
+sendBtn.addEventListener('click', doSend);
+
+document.getElementById('copyBtn').addEventListener('click', ()=>{
+  navigator.clipboard.writeText(summaryText()).then(()=>{
+    const btn = document.getElementById('copyBtn');
+    const old = btn.textContent;
+    btn.textContent = 'کپی شد ✅';
+    setTimeout(()=> btn.textContent = old, 1800);
+  });
+});
+</script>
+</body>
+</html>
